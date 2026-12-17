@@ -1,6 +1,6 @@
 # 05 — Triển khai chiến dịch
 
-## 42. Khởi chạy chiến dịch
+## 44. Khởi chạy chiến dịch
 
 https://help.openai.com/vi-vn/articles/20001209-launching-campaigns-in-ads-manager
 
@@ -19,11 +19,11 @@ Workbook có ba tab. Tên chiến dịch và tên nhóm phải khớp tuyệt đ
 - `max_bid` chỉ dùng khi mẫu còn hỗ trợ giá thủ công tương ứng: CPM tối đa cho Tiếp cận, CPC tối đa cho Lượt nhấp. Không tự thêm cột hoặc điền đồng thời giá tối đa và chi phí mục tiêu. Xem lịch thay đổi giá thầu ở bài 02.
 - Quảng cáo: tên nhóm khớp, tiêu đề nên 16–24 và tối đa 50, mô tả nên 32–48 và tối đa 100, URL đích crawler vào được, ảnh PNG hoặc JPG vuông không quá 1200×1200 mở thẳng từ URL công khai.
 
-Bài khởi chạy `20001209` (14.12.2026) và checklist `20001218` ghi tối đa 5.000 chiến dịch, 5.000 nhóm và 5.000 quảng cáo **mỗi tài khoản**. Bài tạo nhóm `20001211` (11.12.2026) ghi 10.000 nhóm **mỗi chiến dịch**. Khi tải hàng loạt, dùng giới hạn tài khoản của bài khởi chạy mới hơn và kiểm tra mức giao diện thực sự cho phép.
+Bài khởi chạy `20001209` (14.12.2026) và checklist `20001218` ghi tối đa 5.000 chiến dịch, 5.000 nhóm và 5.000 quảng cáo **mỗi tài khoản**. Bài tạo nhóm `20001211` (sửa 17.12.2026) ghi 10.000 nhóm **mỗi chiến dịch**. Hai con số khác phạm vi và cùng áp dụng: khi tải hàng loạt, trần 5.000 của tài khoản chạm trước, nên không dựa vào mức 10.000 để vượt. Kiểm tra mức giao diện thực sự cho phép.
 
 Nhập bằng Excel: Tạo → Tải lên hàng loạt → file `.xlsx` → Nhập tệp. Đây không phải luồng tải CSV/TXT để cập nhật danh mục. Xử lý xong chưa chắc mọi hàng thành công. Kiểm tra từng dòng, đúng `ad_group_id` và URL trả về dữ liệu ảnh. Không gửi lại dòng đã tạo thành công với `ad_id` trống vì có thể tạo quảng cáo trùng.
 
-Tạo có hướng dẫn: khi sẵn sàng chạy, kiểm tra trạng thái Đang hoạt động. Với cả hai cách, sau khi xét duyệt kiểm tra chiến dịch, nhóm và quảng cáo, rồi xác nhận phân phối bằng trạng thái, hiển thị và nhấp. Chi tiêu có thể trễ 7–8 giờ; thấy 0 chưa chắc chưa phát sinh phí.
+Tạo có hướng dẫn: khi sẵn sàng chạy, kiểm tra trạng thái Đang hoạt động. Với cả hai cách, sau khi xét duyệt kiểm tra chiến dịch, nhóm và quảng cáo, rồi xác nhận phân phối bằng trạng thái, hiển thị và nhấp. Xem cả cảnh báo giá thầu ở nhóm quảng cáo để biết mức giá nào đang hạn chế phân phối. Chi tiêu có thể trễ 7–8 giờ; thấy 0 chưa chắc chưa phát sinh phí.
 
 **Đối chiếu đơn vị khi chuyển giữa Excel và API.** Các số dưới đây chỉ minh họa cách nhập, không phải đề xuất chi tiêu.
 
@@ -35,11 +35,11 @@ Tạo có hướng dẫn: khi sẵn sàng chạy, kiểm tra trạng thái Đang
 
 [Xem trước qua API](https://developers.openai.com/ads/reference/resources/ads/methods/create_ad_preview) dùng quảng cáo đã gửi, kể cả đang tạm dừng, không dùng được với bản chỉ lưu nháp. Bản xem trước hết hạn sau 24 giờ, không xác nhận đủ điều kiện phân phối. Không gửi quảng cáo thật chỉ để xem thử.
 
-## 43. Chiến dịch đầu tiên (video)
+## 45. Chiến dịch đầu tiên (video)
 
 https://help.openai.com/vi-vn/articles/20001224-launching-your-first-chatgpt-ads-campaign-video
 
-Video đi ba bước, không thêm quy tắc ngoài các bài chữ.
+Video đi ba bước, không thêm quy tắc ngoài các bài chữ. Video nhúng từ YouTube: https://www.youtube.com/watch?v=oIehXl9z9YY
 
 1. Tạo tài khoản ở `ads.openai.com`: đăng nhập email công việc, logo ở Settings, hồ sơ thanh toán, xác minh, mời thành viên.
 2. Dựng chiến dịch có hướng dẫn hoặc bằng mẫu. Cấu trúc vẫn là chiến dịch (mục tiêu, ngân sách, ngày, nhắm), nhóm (chủ đề và gợi ý ngữ cảnh), quảng cáo (tiêu đề, mô tả, ảnh, trang đích). Gửi để xét duyệt.

@@ -1,6 +1,6 @@
 # Bản đồ Quảng cáo ChatGPT
 
-Mở [sổ vận hành](00-khi-chay.md) trước. Khi soạn nội dung, thiết kế, thiết lập hoặc kiểm tra, dùng bảng “Câu hỏi này mở bài nào” cuối tệp để tìm các bài cần đọc.
+Mở [sổ vận hành](00-khi-chay.md) trước. Khi soạn nội dung, thiết kế, thiết lập hoặc kiểm tra, dùng bảng “Câu hỏi này mở bài nào” cuối tệp để tìm các bài cần đọc. Ngoài các bài Help Center, bộ kiến thức có bản tóm tắt [Chính sách quảng cáo](06-chinh-sach.md) và [Ads API cùng đo lường cho nhà phát triển](07-api.md).
 
 Xem [mục lục](muc-luc.md) để biết ngày đối chiếu Help Center, chính sách và tài liệu API. Sản phẩm còn beta: phân phối, định dạng và cách mua có thể đổi; email gắn với tài khoản Trình quản lý quảng cáo là kênh báo tính năng mới.
 
@@ -13,7 +13,7 @@ Tài khoản quảng cáo → Chiến dịch → Nhóm quảng cáo → Quảng 
 - Chiến dịch giữ mục tiêu, ngân sách, ngày chạy, quốc gia, nền tảng, đối tượng bao gồm hoặc loại trừ.
 - Nhóm quảng cáo gom quảng cáo cùng chủ đề và giữ gợi ý ngữ cảnh cùng chiến lược giá thầu. Một chiến dịch được mô tả là chứa tối đa 10.000 nhóm quảng cáo.
 - Quảng cáo là tiêu đề, mô tả, hình ảnh, trang đích, tên nhà quảng cáo và logo.
-- Checklist tải lên `20001218` và bài khởi chạy `20001209` ghi tối đa 5.000 chiến dịch, 5.000 nhóm và 5.000 quảng cáo mỗi tài khoản. Bài khởi chạy mới hơn bài tạo nhóm `20001211` ghi 10.000 nhóm mỗi chiến dịch. Khi nhập hàng loạt, không dựa vào mức 10.000 để vượt trần tài khoản; kiểm tra giới hạn giao diện áp dụng.
+- Checklist tải lên `20001218` và bài khởi chạy `20001209` ghi tối đa 5.000 chiến dịch, 5.000 nhóm và 5.000 quảng cáo mỗi tài khoản. Bài tạo nhóm `20001211` (sửa 17.12.2026) ghi 10.000 nhóm mỗi chiến dịch. Hai con số khác phạm vi và cùng áp dụng. Khi nhập hàng loạt, không dựa vào mức 10.000 để vượt trần tài khoản; kiểm tra giới hạn giao diện áp dụng.
 
 Một người đăng nhập OpenAI có thể thuộc nhiều tài khoản quảng cáo. Từ 10 tài khoản đã tham gia (kể cả qua lời mời) thì không tự tạo thêm, nhưng vẫn nhận được lời mời khác. Tạo thêm từ menu tài khoản tự phục vụ thanh toán thẻ đủ điều kiện trong Ads Manager. Quyền tạo tài khoản ở tenant khác quyền quản lý từng tài khoản; SSO hay SCIM không tự cấp quyền quảng cáo (bài 14).
 
@@ -53,9 +53,9 @@ API, giá thầu ở cấp nhóm quảng cáo:
 - 18.11.2026 đến 31.12.2026: tài khoản đã đăng ký, khi tạo nhóm chuẩn hoặc đổi chiến lược, số tiền gửi lên có thể thành mục tiêu trung bình. Nguồn cấp sản phẩm giữ giá thầu cố định trừ khi chủ động chọn mục tiêu.
 - Từ 01.01.2027: API ngừng hỗ trợ các trường Max Bid và Max CPC. Chọn mục tiêu bằng `bidding_config.strategy` = `target_cpc` hoặc `target_cpa` và `target_micros` (một phần triệu đơn vị tiền tệ). Không gửi `max_bid_micros` trong trường hợp đó.
 
-Trước khi bật nhóm, đọc lại `bidding_config` trả về: mục tiêu dùng `target_strategy` và `target_micros`, giá cố định dùng `strategy` và `max_bid_micros`. Khi chỉ sửa số tiền, xem khác biệt giữa bài 02 và tài liệu API. Cột `target_cpc` hoặc `target_cpa` trong workbook Excel dùng đơn vị tiền tệ của tài khoản, **không phải micros** (bài 42).
+Trước khi bật nhóm, đọc lại `bidding_config` trả về: mục tiêu dùng `target_strategy` và `target_micros`, giá cố định dùng `strategy` và `max_bid_micros`. Khi chỉ sửa số tiền, xem khác biệt giữa bài 02 và tài liệu API. Cột `target_cpc` hoặc `target_cpa` trong workbook Excel dùng đơn vị tiền tệ của tài khoản, **không phải micros** (bài 44).
 
-Tối ưu chuyển đổi và sự kiện tính phí là hai việc khác nhau. Có thể tối ưu mua hàng nhưng thu theo lượt nhấp (oCPC) hoặc lượt hiển thị (oCPM) nếu tài khoản được bật. Không thu tiền theo mỗi chuyển đổi. Sự kiện tùy chỉnh không được làm mục tiêu tối ưu. Bài 36 giải thích sự khác biệt giữa bảng giá thầu API và đặc tả tạo nhóm.
+Tối ưu chuyển đổi và sự kiện tính phí là hai việc khác nhau. Có thể tối ưu mua hàng nhưng thu theo lượt nhấp (oCPC) hoặc lượt hiển thị (oCPM) nếu tài khoản được bật. Không thu tiền theo mỗi chuyển đổi. Sự kiện tùy chỉnh không được làm mục tiêu tối ưu. Bài 38 giải thích sự khác biệt giữa bảng giá thầu API và đặc tả tạo nhóm.
 
 ## Ngân sách
 
@@ -85,7 +85,7 @@ Chủ sở hữu workspace ChatGPT Business, địa chỉ thanh toán Mỹ, Anh,
 
 ## Đo lường
 
-Nguồn: Pixel trình duyệt, API Chuyển đổi (CAPI), đối tác, Shopify, GA4 (beta, chỉ đọc, một property mỗi tài khoản).
+Nguồn: Pixel trình duyệt, API Chuyển đổi (CAPI), đối tác, Shopify, Cafe24, GA4 (beta, chỉ đọc, một property mỗi tài khoản).
 
 Một chuyển đổi được ghi cho quảng cáo khi: sự kiện tới nguồn dữ liệu đã nối, khớp sự kiện đã chọn của chiến dịch, nằm trong cửa sổ phân bổ, và nối được với lượt nhấp hoặc lượt xem đủ điều kiện. Giữ tham số `oppref` qua chuyển hướng và gửi kèm sự kiện máy chủ. Không bịa `oppref`. Cùng một hành động gửi từ Pixel và CAPI phải cùng ID Pixel, tên sự kiện và ID sự kiện (`event_id` trên Pixel, `id` trên CAPI).
 
@@ -111,9 +111,9 @@ CAPI: thời điểm hành động gốc theo Unix mili giây, không cũ hơn 7
 
 - Tiêu đề tối đa 50 ký tự, nên 16–24, mở bằng lợi ích.
 - Mô tả tối đa 100, nên 32–48.
-- Kích thước đề xuất: 1:1, 1200×1200 cho dạng nhỏ gọn cạnh chữ; 16:9, 1200×675 cho dạng nổi bật đang mở dần. Băng chuyền tiêu chuẩn: 4–6 ảnh vuông, cùng một trang đích.
-- Phân biệt tải bằng Excel (bài 11), trực tiếp trong Ads Manager (bài 12) và qua API (bài 39). Ví dụ, API nhận WebP nhưng Excel yêu cầu PNG hoặc JPG.
-- Trang đích phải cho OAI-AdsBot đọc được nội dung thật. Nên cho cả OAI-SearchBot vào trang đích; với feed cần cho OAI-SearchBot vào cả URL ảnh. Dải IP công bố: `https://openai.com/adsbot.json` và `https://openai.com/searchbot.json`. OAI-AdsBot đã được Cloudflare xác minh.
+- Kích thước đề xuất: 1:1, 1200×1200 cho dạng nhỏ gọn cạnh chữ; 16:9, 1200×675 cho dạng nổi bật đang mở dần. Băng chuyền tiêu chuẩn: 4–6 ảnh vuông, cùng một trang đích. Định dạng nhiều hình ảnh đang là beta công khai, có cho chiến dịch tiêu chuẩn ở cả ba mục tiêu.
+- Phân biệt tải bằng Excel (bài 11), trực tiếp trong Ads Manager (bài 12) và qua API (bài 41). Ví dụ, API nhận WebP nhưng Excel yêu cầu PNG hoặc JPG.
+- Trang đích phải cho OAI-AdsBot đọc được nội dung thật. Nên cho cả OAI-SearchBot vào trang đích (bài tạo quảng cáo `20001212` ghi không được chặn cả hai bot); với feed cần cho OAI-SearchBot vào cả URL ảnh. Dải IP công bố: `https://openai.com/adsbot.json` và `https://openai.com/searchbot.json`. OAI-AdsBot đã được Cloudflare xác minh.
 - Cải tiến nội dung, khi bật, có thể đổi chữ, cắt ảnh hoặc URL theo cuộc trò chuyện mà không duyệt từng biến thể. Không đổi câu trả lời của ChatGPT. Giá và tồn kho trên trang đích phải đúng vì bản cải tiến bám nội dung đó.
 
 ## Vị trí và nguồn cấp sản phẩm
@@ -123,6 +123,8 @@ Chiến dịch tiêu chuẩn có thể chọn địa bàn nhỏ hơn quốc gia 
 Với CSV/TXT, nếu có tùy chọn Giữ sản phẩm không hết hạn thì mặc định bật và xử lý lại tệp mới nhất mỗi ngày. Tắt thì sản phẩm hết hạn 14 ngày sau khi tải lên. Thay đổi giá hoặc tình trạng hàng vẫn cần tệp mới.
 
 Ba nơi đếm khác nhau: Kết nối nguồn cấp dữ liệu đếm bản ghi chào bán; bước tạo nhóm cho biết số sản phẩm khớp bộ lọc; thẻ Sản phẩm báo cáo hàng đã có phân phối. Không lấy chênh lệch giữa các số này làm số mặt hàng bị từ chối.
+
+Tích hợp cửa hàng tự đồng bộ danh mục vào nguồn cấp: Shopify (`20001523`, hiện chỉ khách tại Mỹ) và Cafe24 (`20001748`, người bán Hàn Quốc, cửa hàng tiếng Hàn dùng KRW). Ngắt kết nối không xóa tài khoản hay chiến dịch. Với Cafe24, quảng cáo đang chạy vẫn tiếp tục và vẫn tính phí sau khi ngắt, cho đến khi được tạm dừng; tài khoản quảng cáo chỉ nối lại được với đúng cửa hàng ban đầu. Trang chỉ mục `20001749` liệt kê các nền tảng có hướng dẫn riêng.
 
 ## Đối tượng
 
@@ -136,7 +138,7 @@ Bao gồm hoặc điều chỉnh giá thầu cần tối thiểu 25.000 người
 
 ## Khi quảng cáo không chạy
 
-Kiểm tra lần lượt: xét duyệt, xác minh tài khoản, thanh toán, ngân sách và trần tuần, ngày kết thúc, đổi tên thương hiệu hoặc tên pháp lý, URL đích quá dài, giá thầu hoặc tín hiệu chuyển đổi yếu, và tài khoản tự phục vụ mới có thể chỉ phân phối trong quốc gia của tài khoản. Chiến dịch mới chưa có lỗi rõ thì đợi ít nhất 24 giờ trước khi báo không phân phối. Sửa lỗi crawler không tự làm quảng cáo được duyệt.
+Kiểm tra lần lượt: xét duyệt, xác minh tài khoản (kể cả yêu cầu xác minh bổ sung xuất hiện sau một ngưỡng chi tiêu), thanh toán, ngân sách và trần tuần, ngày kết thúc, đổi tên thương hiệu hoặc tên pháp lý, URL đích quá dài, giá thầu hoặc tín hiệu chuyển đổi yếu, và tài khoản tự phục vụ mới có thể chỉ phân phối trong quốc gia của tài khoản. Chiến dịch mới chưa có lỗi rõ thì đợi ít nhất 24 giờ trước khi báo không phân phối. Sửa lỗi crawler không tự làm quảng cáo được duyệt.
 
 ## Câu hỏi này mở bài nào
 
@@ -148,7 +150,8 @@ Chọn các hàng liên quan, tra mã trong [mục lục](muc-luc.md) rồi tìm
 | Quy cách ảnh theo kênh tải, URL đích, chuyển ảnh đơn thành nhiều ảnh qua API | `20001218`, `20001217`, `20001212` |
 | Chọn góc tiếp cận, chia nhóm theo nhu cầu, viết và cập nhật context hints | `20001211`, `20001521` |
 | Tự động đổi câu chữ, dịch, cắt ảnh, đổi URL khi phân phối | `20001614` |
-| Đối chiếu trang đích, vai trò trung gian thu lead, tin tuyển dụng, nhà ở và thương hiệu | `20001212`, `20001534`, [Chính sách quảng cáo](https://openai.com/policies/ad-policies/) |
+| Đối chiếu trang đích, vai trò trung gian thu lead, tin tuyển dụng, nhà ở và thương hiệu | `20001212`, `20001534`, [06-chinh-sach.md](06-chinh-sach.md) Mục 2–3 |
+| Ngành và nội dung được phép, chuẩn nền của mẫu (lời hứa, so sánh, chứng thực, từ ngữ, giả giao diện), ngữ cảnh không đặt quảng cáo, cách OpenAI xét duyệt và xử lý vi phạm | [06-chinh-sach.md](06-chinh-sach.md), `20001534` |
 | Lập chiến dịch, chọn mục tiêu, thị trường, nền tảng, nhóm quảng cáo | `20001210`, `20001211`, `20001245` |
 | Tối ưu chuyển đổi, chọn sự kiện và cách tính phí oCPC hay oCPM | `20001412`, `20001409`, `20001634` |
 | Làm quen Ads Manager, chiến dịch đầu tiên, video hướng dẫn | `20001206`, `20001209`, `20001224` |
@@ -162,16 +165,16 @@ Chọn các hàng liên quan, tra mã trong [mục lục](muc-luc.md) rồi tìm
 | Credit Business 50 USD | `20001633` |
 | Quốc gia tự phục vụ, Việt Nam | `20001245` |
 | Tạo tài khoản, 3 tên, giới hạn 10 tài khoản | `20001213` |
-| Vai trò, SSO, SCIM | `20001273` |
+| Vai trò, SSO (kết nối Chính, chính sách Bắt buộc), SCIM, gỡ quyền | `20001273` |
 | Chia sẻ tài khoản cho agency | `20001725` |
-| Xác minh, ngành được phép, tên miền | `20001534` |
+| Xác minh, ngành được phép, tên miền, khiếu nại và Yêu cầu xem xét | `20001534` |
 | Crawler, OAI-AdsBot | `20001243` |
 | Quảng cáo không chạy, phân phối ít, lỗi giao diện, đánh giá hiệu quả | `20001217`, `20001220`, `20001214` |
 | Phạm vi tiếp cận, tần suất, mốc chốt chi tiêu, cửa sổ Insights API, doanh thu null và macro UTM | `20001214` |
 | Pixel, CAPI, consent, cookie, nhiều Pixel, oppref, AAM, sự kiện không khớp | `20001409`, `20001604` |
 | Điểm chất lượng sự kiện | `20001513` |
 | So sánh chuyển đổi giữa Ads Manager, GA4, cửa hàng và CRM | `20001632`, `20001214`, `20001562` |
-| GA4, Shopify, HubSpot, MMP | `20001562`, `20001523`, `20001522`, `20001372`, `20001416` |
+| GA4, Shopify, Cafe24, nền tảng web khác, HubSpot, MMP, đối tác đo lường | `20001562`, `20001523`, `20001748`, `20001749`, `20001522`, `20001372`, `20001416` |
 | Đối tượng tùy chỉnh, quyền dùng dữ liệu, băm điện thoại khác CAPI, hệ số giá thầu | `20001346`, `20001634` |
 | Nguồn cấp sản phẩm (feed), hạn của CSV/TXT, thay danh mục, địa lý và lọc hàng | `20001268`, đối chiếu `20001210` |
 | Tác nhân doanh nghiệp | `20001524`, `20001651`, `20001735` |
@@ -179,4 +182,5 @@ Chọn các hàng liên quan, tra mã trong [mục lục](muc-luc.md) rồi tìm
 | Tải lên hàng loạt, schema | `20001218`, `20001209`, `20001215` |
 | Đơn vị tiền, CPM, lịch UTC, giây và mili giây khi chuyển giữa Excel, API và tracking | `20001209`, `20001218`, `20001409`, `20001604` |
 | Sửa chiến dịch, thêm nhóm, thay danh sách gợi ý | `20001215`, `20001218` |
-| Tích hợp Ads API, trường dữ liệu, đơn vị và phiên bản | [Tài liệu Ads API](https://developers.openai.com/ads/), kết hợp bài về nghiệp vụ tương ứng |
+| Tích hợp Ads API: khóa, giới hạn tần suất, bulk, giá thầu và ngân sách, nhắm mục tiêu, đối tượng, feed, Insights, lỗi | [07-api.md](07-api.md), rồi đặc tả của đúng thao tác trên [Tài liệu Ads API](https://developers.openai.com/ads/) |
+| Sự kiện chuẩn và kiểu dữ liệu, Pixel (consent, CSP, cookie), thẻ ảnh, CAPI, chuẩn hóa và băm định danh | [07-api.md](07-api.md#đo-lường-chuyển-đổi), `20001409`, `20001604` |

@@ -6,7 +6,7 @@
 
 1. Đọc phần liên quan trong [sổ vận hành](00-khi-chay.md), rồi tra bảng “Câu hỏi này mở bài nào” trong [bản đồ](00-ban-do.md).
 2. Tìm từng mã bài trong [mục lục](muc-luc.md). Mở tệp chuyên đề được liên kết ở đầu nhóm, tìm URL chứa mã đó và đọc từ tiêu đề bài đến trước bài kế tiếp. Ghép các chủ đề khi cần. Ví dụ: viết quảng cáo từ một URL cần đối chiếu cả nội dung lẫn trang đích, không chỉ đếm ký tự.
-3. Dùng [Chính sách quảng cáo](https://openai.com/policies/ad-policies/) cho nội dung, ngành, thương hiệu và đích đến; bài Help Center cho thao tác trong Ads Manager; [tài liệu nhà phát triển](https://developers.openai.com/ads/) cho API. Không áp giới hạn của Excel cho giao diện hay của quảng cáo tiêu chuẩn cho nguồn cấp sản phẩm.
+3. Dùng [Chính sách quảng cáo](https://openai.com/policies/ad-policies/) (tóm tắt ở [06-chinh-sach.md](06-chinh-sach.md)) cho nội dung, ngành, thương hiệu và đích đến; bài Help Center cho thao tác trong Ads Manager; [tài liệu nhà phát triển](https://developers.openai.com/ads/) (tóm tắt ở [07-api.md](07-api.md)) cho API. Không áp giới hạn của Excel cho giao diện hay của quảng cáo tiêu chuẩn cho nguồn cấp sản phẩm.
 4. Mở nguồn chính thức hiện hành trước khi kết luận về chính sách, điều kiện theo thị trường, thông số dùng để chi tiền, ngày hiệu lực hoặc khi được hỏi “mới nhất”. Nếu nguồn lệch nhau, nêu cả hai, phạm vi và nguồn chuyên biệt mới hơn. Không truy cập được thì ghi rõ đang dựa trên bản lưu ngày nào, không xác nhận thay OpenAI.
 
 ## 2. Hiểu người mua và lời hứa của quảng cáo
@@ -50,7 +50,7 @@ Nếu được hỏi thêm về ngữ cảnh: “Cặp đôi đã tự thiết k
 | Báo cáo, tối ưu, xử lý sự cố | So cùng kỳ, múi giờ, cấp báo cáo, độ trễ và cách phân bổ. Tách dữ liệu quan sát được khỏi giả thuyết. Đề xuất phép kiểm tra tiếp theo và chỉ số để đánh giá, không bịa chuẩn ngành. |
 | Excel, API, nguồn cấp, tích hợp | Dùng mẫu hoặc đặc tả hiện hành đúng luồng. Kiểm tra trường, ID, đơn vị, ngày giờ, tạo mới hay cập nhật và rủi ro ghi đè. Phân biệt bảng kế hoạch với tệp đã kiểm tra để nhập. |
 | Tài khoản, quyền, tác nhân doanh nghiệp | Xác định đúng tổ chức, tài khoản, thị trường, quyền và điều kiện sử dụng. Tách hướng dẫn khỏi thao tác thật; không suy ra tài khoản có tính năng chỉ vì tài liệu mô tả. |
-| Cập nhật kiến thức | Đối chiếu danh mục và nội dung theo mã bài, kiểm tra thêm chính sách và đặc tả liên quan. Đồng bộ bài chi tiết, sổ, bản đồ và mục lục. Ghi thời điểm, phạm vi đã kiểm tra tại mục lục; phân biệt thay đổi từ OpenAI với bổ sung cho bản tóm tắt. Không đưa dữ liệu riêng của chiến dịch vào bộ kiến thức chung. |
+| Cập nhật kiến thức | Đối chiếu danh mục và nội dung theo mã bài, kiểm tra thêm chính sách và đặc tả liên quan. Đồng bộ bài chi tiết, sổ, bản đồ và mục lục. Ghi thời điểm, phạm vi đã kiểm tra và mốc sửa từng bài (cột Sửa) tại mục lục, lần sau so mốc đó để biết bài nào cần đọc lại; phân biệt thay đổi từ OpenAI với bổ sung cho bản tóm tắt. Không đưa dữ liệu riêng của chiến dịch vào bộ kiến thức chung. |
 
 ## 5. Kiểm tra trước khi giao
 
